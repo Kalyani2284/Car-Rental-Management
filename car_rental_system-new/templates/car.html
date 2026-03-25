@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - Speedy Rentals</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #1f2833, #0b1721);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 20px;
+            font-weight: 300;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 50px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .car-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            justify-items: center;
+        }
+
+        .car-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 350px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .car-details h2 {
+            color: #1f2833;
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .car-details ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .car-details li {
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .car-details li strong {
+            color: #6f42c1;
+        }
+
+        .book-now {
+            background: linear-gradient(45deg, #1f2833, #0b1721);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(31, 40, 51, 0.3);
+        }
+
+        .book-now:hover {
+            background: linear-gradient(45deg, #0b1721, #1f2833);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(31, 40, 51, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 36px;
+            }
+            .header p {
+                font-size: 18px;
+            }
+            .car-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .car-card {
+                max-width: 100%;
+                padding: 20px;
+            }
+            .car-card img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 40px 20px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .header p {
+                font-size: 16px;
+            }
+            .container {
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Explore Our Cars</h1>
+        <p>Find the perfect car for your journey</p>
+    </div>
+
+    <!-- Car Details Section -->
+    <div class="container">
+        <div class="car-section">
+            <!-- Sample Car 1 -->
+            <div class="car-card">
+                <img src=../static/images/Toyota.jpg alt="Toyota Camry">
+                <div class="car-details">
+                    <h2>Toyota Camry</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 2.5L 4-Cylinder</li>
+                        <li><strong>Mileage:</strong> 28 km/l</li>
+                        <li><strong>Seating:</strong> 5</li>
+                        <li><strong>Price/Day:</strong> ₹2500</li>
+                    </ul>
+                   <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 2 -->
+            <div class="car-card">
+                <img src=../static/images/HondaCivic.jpg alt="Honda Civic">
+                <div class="car-details">
+                    <h2>Honda Civic</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 2.0L 4-Cylinder</li>
+                        <li><strong>Mileage:</strong> 25 km/l</li>
+                        <li><strong>Seating:</strong> 5</li>
+                        <li><strong>Price/Day:</strong> ₹2200</li>
+                    </ul>
+                    <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 3 -->
+            <div class="car-card">
+                <img src=../static/images/FordMustang.jpg alt="Ford Mustang">
+                <div class="car-details">
+                    <h2>Ford Mustang</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 5.0L V8</li>
+                        <li><strong>Mileage:</strong> 12 km/l</li>
+                        <li><strong>Seating:</strong> 4</li>
+                        <li><strong>Price/Day:</strong> ₹5000</li>
+                    </ul>
+                    <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 4 -->
+            <div class="car-card">
+                <img src=../static/images/BMWX5.jpg alt="BMW X5">
+                <div class="car-details">
+                    <h2>BMW X5</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 3.0L Turbo Diesel</li>
+                        <li><strong>Mileage:</strong> 15 km/l</li>
+                        <li><strong>Seating:</strong> 5</li>
+                        <li><strong>Price/Day:</strong> ₹8000</li>
+                    </ul>
+                    <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 5 -->
+            <div class="car-card">
+                <img src=../static/images/AudiA4.jpg alt="Audi A4">
+                <div class="car-details">
+                    <h2>Audi A4</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 2.0L TFSI</li>
+                        <li><strong>Mileage:</strong> 18 km/l</li>
+                        <li><strong>Seating:</strong> 5</li>
+                        <li><strong>Price/Day:</strong> ₹6000</li>
+                    </ul>
+                    <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 6 -->
+            <div class="car-card">
+                <img src=../static/images/HyundaiCreta.jpg alt="Hyundai Creta">
+                <div class="car-details">
+                    <h2>Hyundai Creta</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 1.6L Turbo Petrol</li>
+                        <li><strong>Mileage:</strong> 17 km/l</li>
+                        <li><strong>Seating:</strong> 5</li>
+                        <li><strong>Price/Day:</strong> ₹3000</li>
+                    </ul>
+                    <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 7 -->
+            <div class="car-card">
+                <img src=../static/images/MahindraScorpio.jpg alt="Mahindra Scorpio">
+                <div class="car-details">
+                    <h2>Mahindra Scorpio</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 2.2L mHawk Diesel</li>
+                        <li><strong>Mileage:</strong> 15 km/l</li>
+                        <li><strong>Seating:</strong> 7</li>
+                        <li><strong>Price/Day:</strong> ₹3500</li>
+                    </ul>
+                   <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+
+            <!-- Sample Car 8 -->
+            <div class="car-card">
+                <img src=../static/images/TataNexon.jpg alt="Tata Nexon">
+                <div class="car-details">
+                    <h2>Tata Nexon</h2>
+                    <ul>
+                        <li><strong>Engine:</strong> 1.2L Turbo Petrol</li>
+                        <li><strong>Mileage:</strong> 17 km/l</li>
+                        <li><strong>Seating:</strong> 5</li>
+                        <li><strong>Price/Day:</strong> ₹2800</li>
+                    </ul>
+                   <a href="/bookcar?
+pickup={{ request.args.get('pickup') }}
+&drop={{ request.args.get('drop') }}
+&start_date={{ request.args.get('start_date') }}
+&end_date={{ request.args.get('end_date') }}"
+class="book-now">
+Book Now
+</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

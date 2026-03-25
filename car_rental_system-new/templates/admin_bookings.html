@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Bookings</title>
+
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+th {
+    background-color: #4e54c8;
+    color: #fff;
+}
+td button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    margin: 2px;
+}
+.confirm { background-color: #28a745; }
+.cancel { background-color: #dc3545; }
+.remove { background-color: #6c757d; }
+</style>
+</head>
+
+<body>
+<!-- Logout Button -->
+<div style="text-align:right; margin-bottom:20px;">
+    <form action="{{ url_for('admin_bookings.admin_logout') }}" method="post">
+        <button type="submit" style="padding:8px 16px; background-color:#dc3545; color:white; border:none; border-radius:6px; cursor:pointer;">
+            Logout
+        </button>
+    </form>
+</div>
+<h2>Booking Requests</h2>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Car</th>
+    <th>Pickup</th>
+    <th>Drop</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Comments</th>
+    <th>Status</th>
+    <th>Confirm</th>
+    <th>Cancel</th>
+    <th>Remove</th>
+</tr>
+
+{% for b in bookings %}
+<tr id="booking-{{ b['id'] }}">
+    <td>{{ b['name'] }}</td>
+    <td>{{ b['email'] }}</td>
+    <td>{{ b['phone'] }}</td>
+    <td>{{ b['car'] }}</td>
+    <td>{{ b['pickup'] }}</td>
+    <td>{{ b['drop_location'] }}</td>
+    <td>{{ b['start_date'] }}</td>
+    <td>{{ b['end_date'] }}</td>
+    <td>{{ b['comments'] }}</td>
+    <td class="status">{{ b['status'] }}</td>
+
+    <td>
+        {% if b['status'] == 'Pending' %}
+        <button class="confirm" data-id="{{ b['id'] }}">Confirm</button>
+        {% endif %}
+    </td>
+
+    <td>
+        {% if b['status'] == 'Pending' %}
+        <button class="cancel" data-id="{{ b['id'] }}">Cancel</button>
+        {% endif %}
+    </td>
+
+    <td>
+        <button class="remove" data-id="{{ b['id'] }}">Remove</button>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function(){
+
+    // Confirm Booking
+    $('.confirm').click(function(){
+        let id = $(this).data('id');
+        $.get(`/confirm-booking/${id}`, function(response){
+            $(`#booking-${id} .status`).text(response.new_status);
+            $(`#booking-${id} .confirm, #booking-${id} .cancel`).remove();
+        });
+    });
+
+    // Cancel Booking
+    $('.cancel').click(function(){
+        let id = $(this).data('id');
+        $.get(`/cancel-booking/${id}`, function(response){
+            $(`#booking-${id} .status`).text(response.new_status);
+            $(`#booking-${id} .confirm, #booking-${id} .cancel`).remove();
+        });
+    });
+
+    // Remove Booking
+    $('.remove').click(function(){
+        if(!confirm("Are you sure you want to remove this booking?")) return;
+
+        let id = $(this).data('id');
+        $.get(`/remove-booking/${id}`, function(response){
+            if(response.success){
+                $(`#booking-${id}`).remove();
+            } else {
+                alert("Failed to remove booking.");
+            }
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>

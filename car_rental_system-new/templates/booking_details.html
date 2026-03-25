@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Booking Details</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f3f3f3;
+    padding: 20px;
+}
+h2 {
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+th {
+    background-color: #e74c3c;
+    color: #fff;
+}
+.status-confirmed {
+    color: green;
+    font-weight: bold;
+}
+.status-cancelled {
+    color: red;
+    font-weight: bold;
+}
+.status-pending {
+    color: orange;
+    font-weight: bold;
+}
+.note {
+    margin-top: 10px;
+    font-style: italic;
+    color: #333;
+}
+a {
+    color: #e74c3c;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Your Booking Details</h2>
+
+{% if bookings %}
+<table>
+    <tr>
+        <th>Car</th>
+        <th>Pickup</th>
+        <th>Drop</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b['car'] }}</td>
+        <td>{{ b['pickup'] }}</td>
+        <td>{{ b['drop_location'] }}</td>
+        <td>{{ b['start_date'] }}</td>
+        <td>{{ b['end_date'] }}</td>
+        <td class="{% if b['status'] == 'Confirmed' %}status-confirmed{% elif b['status'] == 'Cancelled' %}status-cancelled{% else %}status-pending{% endif %}">
+            {{ b['status'] }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{# Show contact note if there is any confirmed booking #}
+{% set show_note = False %}
+{% for b in bookings %}
+    {% if b['status'] == 'Confirmed' %}
+        {% set show_note = True %}
+    {% endif %}
+{% endfor %}
+
+{% if bookings | selectattr('status', 'equalto', 'Confirmed') | list %}
+<p class="note">
+    ✅ Please check our
+    <a href="{{ url_for('pages.contact') }}">Contact Page</a>
+    for more details.
+</p>
+{% endif %}
+
+{% else %}
+<p style="color:red; font-weight:bold;">You haven't booked any car yet.</p>
+{% endif %}
+
+</body>
+</html>
